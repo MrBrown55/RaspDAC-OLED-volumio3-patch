@@ -2,9 +2,15 @@
 
 Get pydPiper v0.31-alpha working with **Volumio 3** and **Winstar WEH001602A** OLED display.
 
+> **Note:** This is a Volumio **3** patch. For Volumio 2, see [Audiophonics' official repo](https://github.com/audiophonics/Pydpiper-Raspdac) which uses Docker.
+
 ## The Problem
 
-pydPiper uses `socketIO-client` which is incompatible with Volumio 3's newer socket.io implementation. This patch replaces socketIO with simple REST API polling.
+Audiophonics' original solution uses Docker, which crashes on Volumio 3's newer kernel (6.6.62). Additionally, pydPiper's `socketIO-client` is incompatible with Volumio 3's socket.io implementation.
+
+This patch solves both issues by:
+- Running pydPiper directly (no Docker)
+- Using REST API polling instead of socketIO
 
 ## Hardware
 
@@ -95,6 +101,11 @@ sudo systemctl start pydpiper.service
 ```bash
 python /home/volumio/pydPiper/pydPiper.py --showupdates
 ```
+
+## See Also
+
+- [Original pydPiper](https://github.com/dhrone/pydPiper) by dhrone
+- [Audiophonics Pydpiper-Raspdac](https://github.com/audiophonics/Pydpiper-Raspdac) (Volumio 2 / Docker)
 
 ## Credits
 
