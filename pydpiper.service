@@ -1,0 +1,14 @@
+[Unit]
+Description=pydPiper Display Service
+After=network.target volumio.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/volumio/pydPiper
+ExecStart=/usr/bin/python /home/volumio/pydPiper/pydPiper.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
